@@ -27,42 +27,44 @@ export default function Home() {
       />
 
       {/* Additional Content for Scrolling Test */}
-      <section className="py-16 border-t border-gray-200">
-        <div className="mx-24 max-w-8xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-3xl font-bold text-gray-900">
+      <section className="py-8 sm:py-12 md:py-16 border-t border-gray-200">
+        <div className="mx-auto max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
+          <h2 className="mb-6 sm:mb-7 md:mb-8 text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 text-center sm:text-left">
             Why Choose Us
           </h2>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 title: "Free Shipping",
                 description: "Nationwide free shipping on all orders",
-                icon: <MdLocalShipping className="h-10 w-10" />
+                icon: <MdLocalShipping className="h-8 w-8 sm:h-10 sm:w-10 text-blue-600" />
               },
               {
                 title: "Easy Returns",
                 description: "30-day hassle-free return policy",
-                icon: <MdAssignmentReturn className="h-10 w-10" />
+                icon: <MdAssignmentReturn className="h-8 w-8 sm:h-10 sm:w-10 text-blue-600" />
               },
               {
                 title: "Expert Support",
                 description: "24/7 customer service available",
-                icon: <RiCustomerService2Line className="h-10 w-10" />
+                icon: <RiCustomerService2Line className="h-8 w-8 sm:h-10 sm:w-10 text-blue-600" />
               },
               {
                 title: "Best Prices",
                 description: "Competitive pricing guaranteed",
-                icon: <GiPriceTag className="h-10 w-10" />
+                icon: <GiPriceTag className="h-8 w-8 sm:h-10 sm:w-10 text-blue-600" />
               },
             ].map((feature) => (
-              <div key={feature.title} className="text-center px-5 py-8 border border-gray-200 rounded-lg bg-white shadow-sm">
-                <div className="flex justify-center items-center mb-2">
-                  {feature.icon}
-                  <h3 className="ml-2 text-xl font-semibold text-gray-900">
-                    <span className="ml-2">{feature.title}</span>
+              <div key={feature.title} className="text-center px-4 py-6 sm:px-5 sm:py-7 md:py-8 border border-gray-200 rounded-lg bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex flex-col sm:flex-row justify-center items-center mb-3 sm:mb-2 gap-2 sm:gap-0">
+                  <div className="shrink-0">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-semibold text-gray-900 sm:ml-2">
+                    {feature.title}
                   </h3>
                 </div>
-                <p className="text-gray-600">{feature.description}</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{feature.description}</p>
               </div>
             ))}
           </div>

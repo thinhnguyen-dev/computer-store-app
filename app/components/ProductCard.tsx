@@ -37,7 +37,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         stars.push(
           <svg
             key={i}
-            className="h-4 w-4 text-yellow-400"
+            className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-yellow-400 shrink-0"
             fill="currentColor"
             viewBox="0 0 20 20"
             aria-hidden="true"
@@ -49,7 +49,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         stars.push(
           <svg
             key={i}
-            className="h-4 w-4 text-yellow-400"
+            className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-yellow-400 shrink-0"
             fill="currentColor"
             viewBox="0 0 20 20"
             aria-hidden="true"
@@ -70,7 +70,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         stars.push(
           <svg
             key={i}
-            className="h-4 w-4 text-gray-300"
+            className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-gray-300 shrink-0"
             fill="currentColor"
             viewBox="0 0 20 20"
             aria-hidden="true"
@@ -85,7 +85,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article
-      className={`group relative flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-all ${
+      className={`group relative flex flex-col rounded-lg border border-gray-200 bg-white p-3 sm:p-4 shadow-sm transition-all ${
         product.inStock ? 'hover:shadow-lg' : 'opacity-60'
       }`}
       itemScope
@@ -95,7 +95,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Product Image */}
       <Link
         href={`/products/${product.slug}`}
-        className={`mb-3 block aspect-square w-full overflow-hidden rounded-lg bg-gray-100 ${
+        className={`mb-2 sm:mb-3 block aspect-square w-full overflow-hidden rounded-lg bg-gray-100 ${
           !product.inStock ? 'pointer-events-none' : ''
         }`}
         aria-label={`View details for ${product.name}`}
@@ -110,7 +110,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             src={product.image}
             alt={product.name}
             fill
-            className={`object-contain p-2 ${!product.inStock ? 'grayscale' : ''}`}
+            className={`object-contain p-1.5 sm:p-2 ${!product.inStock ? 'grayscale' : ''}`}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 16.666vw"
             itemProp="image"
             unoptimized
@@ -119,7 +119,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Product Name */}
-      <h3 className="mb-2 min-h-12 text-sm font-semibold text-gray-900">
+      <h3 className="mb-1.5 sm:mb-2 min-h-12 text-xs sm:text-sm font-semibold text-gray-900 leading-tight">
         <Link
           href={`/products/${product.slug}`}
           className={`line-clamp-2 ${product.inStock ? 'hover:text-blue-600' : 'text-gray-500'}`}
@@ -132,46 +132,46 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Rating */}
       {product.reviewCount > 0 ? (
-        <div className="mb-2 flex items-center gap-1">
+        <div className="mb-1.5 sm:mb-2 flex items-center gap-1">
           <div className="flex items-center" aria-label={`Rating: ${product.rating} out of 5 stars`}>
             {renderStars(product.rating)}
           </div>
-          <span className="ml-1 text-xs text-gray-500">
+          <span className="ml-0.5 sm:ml-1 text-[10px] sm:text-xs text-gray-500">
             ({product.reviewCount} đánh giá)
           </span>
         </div>
       ) : (
-        <div className="mb-2 flex items-center gap-1">
+        <div className="mb-1.5 sm:mb-2 flex items-center gap-1">
           <div className="flex items-center" aria-label="No ratings yet">
             {renderStars(0)}
           </div>
-          <span className="ml-1 text-xs text-gray-500">
+          <span className="ml-0.5 sm:ml-1 text-[10px] sm:text-xs text-gray-500">
             (0 đánh giá)
           </span>
         </div>
       )}
 
       {/* Product Code */}
-      <p className="mb-2 text-xs text-gray-500">
+      <p className="mb-1.5 sm:mb-2 text-[10px] sm:text-xs text-gray-500">
         Mã SP: <span className="font-medium">{product.code}</span>
       </p>
 
       {/* Pricing */}
-      <div className="mb-3 flex items-baseline gap-2">
+      <div className="mb-2 sm:mb-3 flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
         {product.discountPercentage > 0 && (
           <>
-            <span className="text-sm text-gray-500 line-through" itemProp="offers" itemScope itemType="https://schema.org/Offer">
+            <span className="text-xs sm:text-sm text-gray-500 line-through" itemProp="offers" itemScope itemType="https://schema.org/Offer">
               <span itemProp="price">{formatPrice(product.originalPrice)}</span>
               <span itemProp="priceCurrency" content="VND"> ₫</span>
             </span>
-            <span className="rounded bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-600">
+            <span className="rounded bg-red-100 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-red-600">
               -{product.discountPercentage}%
             </span>
           </>
         )}
       </div>
-      <div className="mb-3">
-        <span className="text-lg font-bold text-red-600" itemProp="offers" itemScope itemType="https://schema.org/Offer">
+      <div className="mb-2 sm:mb-3">
+        <span className="text-base sm:text-lg font-bold text-red-600" itemProp="offers" itemScope itemType="https://schema.org/Offer">
           <span itemProp="price">{formatPrice(product.discountedPrice)}</span>
           <span itemProp="priceCurrency" content="VND"> ₫</span>
         </span>
@@ -179,39 +179,39 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Promotions */}
       {product.promotionCount > 0 && (
-        <div className="mb-3">
-          <span className="text-xs text-blue-600">
+        <div className="mb-2 sm:mb-3">
+          <span className="text-[10px] sm:text-xs text-blue-600">
             {product.promotionCount} khuyến mại
           </span>
         </div>
       )}
 
       {/* Actions */}
-      <div className="mt-auto flex items-center gap-2 border-t border-gray-100 pt-3">
+      <div className="mt-auto flex items-center gap-1.5 sm:gap-2 border-t border-gray-100 pt-2.5 sm:pt-3">
         {product.inStock ? (
           <>
             <button
               type="button"
-              className="hover:cursor-pointer flex justify-around flex-1 rounded bg-blue-600 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="hover:cursor-pointer flex items-center justify-center flex-1 rounded bg-blue-600 px-2 sm:px-3 py-2.5 sm:py-2 text-[11px] sm:text-xs font-medium text-white transition-colors hover:bg-blue-700 active:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 touch-manipulation min-h-[44px]"
               aria-label={`Add ${product.name} to cart`}
             >
-              <IoCartOutline className="h-4 w-4" />
-              <span className="ml-1 hidden sm:inline">Giỏ hàng</span>
+              <IoCartOutline className="h-4 w-4 sm:h-4 sm:w-4 shrink-0" />
+              <span className="ml-1 sm:ml-1.5">Giỏ hàng</span>
             </button>
             <button
               type="button"
-              className="hover:cursor-pointer flex-1 justify-around flex rounded bg-red-600 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="hover:cursor-pointer flex items-center justify-center flex-1 rounded bg-red-600 px-2 sm:px-3 py-2.5 sm:py-2 text-[11px] sm:text-xs font-medium text-white transition-colors hover:bg-red-700 active:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 touch-manipulation min-h-[44px]"
               aria-label={`Order ${product.name}`}
             >
-              <IoMdCheckmark className="h-4 w-4" />
-              <span className="ml-1 hidden sm:inline">Mua ngay</span>
+              <IoMdCheckmark className="h-4 w-4 sm:h-4 sm:w-4 shrink-0" />
+              <span className="ml-1 sm:ml-1.5">Mua ngay</span>
             </button>
           </>
         ) : (
           <button
             type="button"
             disabled
-            className="flex w-full items-center justify-center rounded bg-gray-400 px-3 py-2 text-xs font-medium text-white cursor-not-allowed"
+            className="flex w-full items-center justify-center rounded bg-gray-400 px-3 py-2.5 sm:py-2 text-[11px] sm:text-xs font-medium text-white cursor-not-allowed touch-manipulation min-h-[44px]"
             aria-label={`${product.name} is out of stock`}
             aria-disabled="true"
           >
@@ -221,13 +221,13 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Stock Status */}
-      <div className="absolute right-4 top-4 z-20">
+      <div className="absolute right-2 sm:right-3 md:right-4 top-2 sm:top-3 md:top-4 z-20">
         {product.inStock ? (
-          <span className="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
+          <span className="rounded-full bg-green-100 px-1.5 sm:px-2 py-0.5 sm:py-1 text-[10px] sm:text-xs font-medium text-green-800">
             Còn hàng
           </span>
         ) : (
-          <span className="rounded-full bg-red-100 px-2 py-1 text-xs font-medium text-red-800">
+          <span className="rounded-full bg-red-100 px-1.5 sm:px-2 py-0.5 sm:py-1 text-[10px] sm:text-xs font-medium text-red-800">
             Hết hàng
           </span>
         )}

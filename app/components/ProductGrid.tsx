@@ -13,20 +13,20 @@ export default function ProductGrid({
 }: ProductGridProps) {
   return (
     <section
-      className="py-8"
+      className="py-4 sm:py-6 md:py-8"
       aria-labelledby={showTitle ? 'product-grid-title' : undefined}
     >
-      <div className="mx-24 max-w-8xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8">
         {showTitle && (
           <h2
             id="product-grid-title"
-            className="mb-6 text-2xl font-bold text-gray-900 md:text-3xl"
+            className="mb-4 sm:mb-5 md:mb-6 text-xl sm:text-2xl md:text-3xl font-bold text-gray-900"
           >
             {title}
           </h2>
         )}
         <div
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
+          className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
           role="list"
           aria-label="Product listings"
         >
