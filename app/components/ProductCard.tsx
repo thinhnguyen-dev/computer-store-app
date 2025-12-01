@@ -85,7 +85,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article
-      className={`group relative flex flex-col rounded-lg border border-gray-200 bg-white p-3 sm:p-4 shadow-sm transition-all ${
+      className={`group relative flex flex-col rounded-lg border border-gray-200 bg-white p-3 sm:p-4 md:p-4 shadow-sm transition-all ${
         product.inStock ? 'hover:shadow-lg' : 'opacity-60'
       }`}
       itemScope
@@ -119,7 +119,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Product Name */}
-      <h3 className="mb-1.5 sm:mb-2 min-h-12 text-xs sm:text-sm font-semibold text-gray-900 leading-tight">
+      <h3 className="mb-1.5 sm:mb-2 min-h-12 text-xs sm:text-sm md:text-sm font-semibold text-gray-900 leading-tight">
         <Link
           href={`/products/${product.slug}`}
           className={`line-clamp-2 ${product.inStock ? 'hover:text-blue-600' : 'text-gray-500'}`}

@@ -76,7 +76,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full bg-blue-600 shadow-lg">
       {/* Top Section */}
       <div className="border-b border-gray-400">
-        <div className="sm:8 md:mx-16 lg:mx-24 max-w-8xl px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="sm:mx-4 md:mx-8 lg:mx-24 max-w-8xl px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex flex-col gap-3 py-2.5 sm:gap-4 sm:py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-3">
             {/* Logo */}
             <div className="flex items-center justify-between lg:justify-start">
@@ -269,7 +269,7 @@ export default function Header() {
 
       {/* Bottom Navigation Section */}
       <nav className="bg-blue-600" aria-label="Main navigation">
-        <div className="sm:8 md:mx-16 lg:mx-24 max-w-8xl px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="sm:mx-4 md:mx-8 lg:mx-24 max-w-8xl px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4 py-2 sm:py-2.5 lg:py-3 lg:gap-6">
             {/* Product Categories */}
             <button
@@ -294,7 +294,7 @@ export default function Header() {
             </button>
 
             {/* Promotional Links */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 md:gap-4 lg:gap-6">
+            <div className="flex flex-wrap items-center gap-2 md:gap-3 lg:gap-6">
               <NavLink
                 href="/rog-store"
                 icon={<ROGBadge />}
